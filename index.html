@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sujata Multi-Speciality Hospital | Billing Portal</title>
 <style>
-:root{--navy:#12304a;--blue:#176b87;--teal:#159895;--bg:#f3f7fa;--ink:#203040;--muted:#667788;--line:#dce5eb;--white:#fff;--red:#b42318}
+:root{--navy:#12304a;--blue:#176b87;--teal:#159895;--bg:#f3f7fa;--ink:#203040;--muted:#667788;--line:#dce5eb;--white:#fff;--red:#b42318;--green:#0d7a4f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:var(--ink)}
 header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d9edf5;font-size:13px}
@@ -18,13 +18,19 @@ h2{font-size:19px;margin:0 0 16px;color:var(--navy)}h3{font-size:16px;color:var(
 .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
 input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8e0;border-radius:7px;font:inherit;background:white;color:var(--ink)}
 textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn.secondary{background:#e8eef2;color:var(--navy)}.btn.danger{background:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn.secondary{background:#e8eef2;color:var(--navy)}.btn.danger{background:var(--red)}.btn.green{background:var(--green)}
 table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;font-size:13px}th{background:#f0f5f8;color:var(--navy)}
-td input,td select{padding:7px;min-width:75px}.right{text-align:right}.muted{color:var(--muted);font-size:13px}.totalbox{max-width:420px;margin:18px 0 0 auto;background:#f1f7f9;padding:15px;border-radius:9px}.totalrow{display:flex;justify-content:space-between;padding:6px 0}.grand{font-size:20px;font-weight:800;color:var(--navy);border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+td input,td select{padding:7px;min-width:75px}.right{text-align:right}.muted{color:var(--muted);font-size:13px}
+.totalbox{max-width:420px;margin:18px 0 0 auto;background:#f1f7f9;padding:15px;border-radius:9px}.totalrow{display:flex;justify-content:space-between;padding:6px 0}.grand{font-size:20px;font-weight:800;color:var(--navy);border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:18px;border-radius:10px;background:#edf5f8}.stat strong{font-size:25px;display:block;color:var(--navy);margin-top:6px}
 #invoice{background:white;padding:22px;border:1px solid var(--line);border-radius:10px;margin-top:15px}
 .invoicehead{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:15px}.invoicehead h2{margin:0 0 5px}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.rate-section{margin-bottom:28px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rate-section h3{margin:0;padding:12px 16px;background:#f0f5f8;color:var(--navy);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.rate-section table{margin:0}
+.hint{background:#e8f4f8;border-left:4px solid var(--blue);padding:10px 14px;margin-bottom:16px;font-size:13px;border-radius:0 8px 8px 0}
+.badge{display:inline-block;background:var(--teal);color:white;font-size:11px;padding:2px 8px;border-radius:12px;margin-left:8px}
 @media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.statgrid{grid-template-columns:1fr}.panel{padding:14px}.wrap{padding:0 10px}header{padding:18px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.invoice-meta{grid-template-columns:1fr}.tabs button{flex:1}}
 @media print{body{background:white}.no-print,header,.tabs,footer{display:none!important}.wrap{margin:0;padding:0;max-width:none}.panel{display:none!important}#bill{display:block!important;border:0;padding:0;box-shadow:none}#invoice{border:0;margin:0;padding:0}button{display:none!important}}
@@ -41,6 +47,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
     <button data-tab="admission">Patient Admission</button>
     <button data-tab="services">Services & OT</button>
     <button data-tab="bill">Final Bill</button>
+    <button data-tab="manager">Manager Rates</button>
   </nav>
 
   <section id="dashboard" class="panel active">
@@ -51,9 +58,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
       <div class="stat">Current total<strong id="dashTotal">₹0.00</strong></div>
     </div>
     <h3>Getting started</h3>
-    <p>1. Enter patient and admission details. 2. Add delivery, OT, ultrasound, pharmacy and other charges. 3. Review and print the final bill.</p>
-    <p class="muted">All rates start at ₹0. Enter rates approved by the hospital. This demo stores data only in this browser on this device.</p>
-    <div class="actions"><button class="btn" onclick="showTab('admission')">Add patient details</button><button class="btn secondary" onclick="showTab('services')">Add bill items</button></div>
+    <p>1. <strong>Manager Rates</strong> – fix rates for ultrasound, OT, delivery, pharmacy, room etc. once.<br>
+       2. Enter patient and admission details.<br>
+       3. Add charges from the rate master (rate auto-fills & amount calculates).<br>
+       4. Review and print the final bill.</p>
+    <p class="muted">All data stays only in this browser on this device.</p>
+    <div class="actions">
+      <button class="btn" onclick="showTab('manager')">Open Manager Rates</button>
+      <button class="btn secondary" onclick="showTab('admission')">Add patient details</button>
+      <button class="btn secondary" onclick="showTab('services')">Add bill items</button>
+    </div>
   </section>
 
   <section id="admission" class="panel">
@@ -82,16 +96,42 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
   <section id="services" class="panel">
     <h2>Services, delivery, OT & pharmacy charges</h2>
-    <p class="muted">Add only services, medicines and consumables actually provided or used. Record quantities and approved rates.</p>
+    <div class="hint">Select a service from the rate master (set in Manager Rates). Rate fills automatically and amount is calculated. You can still add a custom one-off charge if needed.</div>
+    
     <div class="grid">
-      <div class="field"><label>Charge category</label><select id="category"><option>Maternity / Delivery</option><option>OT / Procedure consumables</option><option>Ultrasound / Diagnostics</option><option>Medicines / Pharmacy</option><option>Room / Nursing</option><option>Newborn / Postnatal</option><option>Other</option></select></div>
-      <div class="field"><label>Description</label><input id="description" placeholder="e.g. OT consumable / scan"></div>
-      <div class="field"><label>Quantity</label><input id="qty" type="number" min="0.01" step="0.01" value="1"></div>
-      <div class="field"><label>Rate (₹)</label><input id="rate" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Charge category</label>
+        <select id="category" onchange="filterRateItems()">
+          <option value="">— Select category —</option>
+          <option>Maternity / Delivery</option>
+          <option>OT / Procedure consumables</option>
+          <option>Ultrasound / Diagnostics</option>
+          <option>Medicines / Pharmacy</option>
+          <option>Room / Nursing</option>
+          <option>Newborn / Postnatal</option>
+          <option>Doctor / Consultant fees</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field full"><label>Select from rate master</label>
+        <select id="rateItemSelect" onchange="applyRateItem()">
+          <option value="">— First choose category —</option>
+        </select>
+      </div>
+      <div class="field"><label>Description (auto or custom)</label><input id="description" placeholder="e.g. OT consumable / scan"></div>
+      <div class="field"><label>Quantity</label><input id="qty" type="number" min="0.01" step="0.01" value="1" oninput="calcPreview()"></div>
+      <div class="field"><label>Rate (₹)</label><input id="rate" type="number" min="0" step="0.01" value="0" oninput="calcPreview()"></div>
+      <div class="field"><label>Amount (auto)</label><input id="amountPreview" readonly style="background:#f0f5f8;font-weight:700" value="₹0.00"></div>
     </div>
-    <div class="actions"><button class="btn" onclick="addItem()">Add charge</button><button class="btn secondary" onclick="addCommonItems()">Load example headings (₹0)</button></div>
-    <h3>Itemized charges</h3>
-    <div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="no-print">Action</th></tr></thead><tbody id="itemsBody"><tr><td colspan="6" class="muted">No charges added yet.</td></tr></tbody></table></div>
+    <div class="actions">
+      <button class="btn" onclick="addItem()">Add charge to bill</button>
+      <button class="btn secondary" onclick="clearChargeForm()">Clear form</button>
+    </div>
+    
+    <h3>Itemized charges on this bill</h3>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Category</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th><th class="no-print">Action</th></tr></thead>
+      <tbody id="itemsBody"><tr><td colspan="6" class="muted">No charges added yet.</td></tr></tbody>
+    </table></div>
     <div class="actions"><button class="btn danger" onclick="clearItems()">Remove all items</button></div>
   </section>
 
@@ -122,57 +162,111 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
       <p class="muted">Please verify all entries and rates before issuing this bill.</p>
     </div>
   </section>
+
+  <!-- ==================== MANAGER RATES ==================== -->
+  <section id="manager" class="panel">
+    <h2>Manager Rate Master <span class="badge">Set once · used everywhere</span></h2>
+    <div class="hint">
+      Fix the hospital’s approved rates here. These rates appear in the Services tab when billing a patient. 
+      You can edit any rate, add new items, or remove items. Changes are saved in this browser.
+    </div>
+
+    <div class="grid" style="margin-bottom:20px">
+      <div class="field"><label>Category</label>
+        <select id="mCat">
+          <option>Maternity / Delivery</option>
+          <option>OT / Procedure consumables</option>
+          <option>Ultrasound / Diagnostics</option>
+          <option>Medicines / Pharmacy</option>
+          <option>Room / Nursing</option>
+          <option>Newborn / Postnatal</option>
+          <option>Doctor / Consultant fees</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Service / Product name *</label><input id="mDesc" placeholder="e.g. Obstetric Ultrasound (2nd trimester)"></div>
+      <div class="field"><label>Rate (₹) *</label><input id="mRate" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Unit / Note (optional)</label><input id="mUnit" placeholder="e.g. per scan, per day, per kit"></div>
+    </div>
+    <div class="actions">
+      <button class="btn green" onclick="addRateItem()">Add / Update rate</button>
+      <button class="btn secondary" onclick="loadDefaultRates()">Load starter list (₹0)</button>
+      <button class="btn danger" onclick="clearAllRates()">Clear all rates</button>
+    </div>
+
+    <h3 style="margin-top:28px">Current rate master</h3>
+    <div id="rateMasterContainer"></div>
+  </section>
 </div>
 <footer>Prototype for demonstration. Not a certified hospital information system.</footer>
+
 <script>
+/* ---------- State ---------- */
 let patientData = {};
-let items = [];
+let items = [];          // bill line items
+let rateMaster = [];     // manager fixed rates [{id, category, description, rate, unit}]
+
 const $ = id => document.getElementById(id);
 const money = n => '₹' + (Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='bill')renderInvoice();window.scrollTo({top:0,behavior:'smooth'});}
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Tabs ---------- */
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  if(id==='bill') renderInvoice();
+  if(id==='services') filterRateItems();
+  if(id==='manager') renderRateMaster();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ---------- Patient ---------- */
 function savePatient(){
- if(!$('patient').value.trim()){alert('Please enter the patient name.');$('patient').focus();return;}
- const ids=['uhid','patient','age','mobile','blood','admissionType','admitDate','dischargeDate','doctor','ward','delivery','ga','lmp','edd','obHistory','address','notes'];
- patientData={};ids.forEach(id=>patientData[id]=$(id).value);
- try{localStorage.setItem('sujataPatient',JSON.stringify(patientData));}catch(e){}
- updateDashboard();alert('Patient details saved in this browser.');
+  if(!\( ('patient').value.trim()){alert('Please enter the patient name.'); \)('patient').focus();return;}
+  const ids=['uhid','patient','age','mobile','blood','admissionType','admitDate','dischargeDate','doctor','ward','delivery','ga','lmp','edd','obHistory','address','notes'];
+  patientData={};ids.forEach(id=>patientData[id]=$(id).value);
+  try{localStorage.setItem('sujataPatient',JSON.stringify(patientData));}catch(e){}
+  updateDashboard();alert('Patient details saved in this browser.');
 }
-function clearPatient(){if(!confirm('Clear patient details?'))return;document.querySelectorAll('#admission input,#admission select,#admission textarea').forEach(x=>x.value='');patientData={};try{localStorage.removeItem('sujataPatient')}catch(e){}updateDashboard();}
-function addItem(){
- const desc=$('description').value.trim(),qty=Number($('qty').value),rate=Number($('rate').value);
- if(!desc){alert('Enter a description.');return;}if(!(qty>0)||rate<0||!Number.isFinite(rate)){alert('Enter a valid quantity and rate.');return;}
- items.push({category:$('category').value,description:desc,qty,rate});
- $('description').value='';$('qty').value=1;$('rate').value=0;saveItems();renderItems();
+function clearPatient(){
+  if(!confirm('Clear patient details?'))return;
+  document.querySelectorAll('#admission input,#admission select,#admission textarea').forEach(x=>x.value='');
+  patientData={};try{localStorage.removeItem('sujataPatient')}catch(e){}updateDashboard();
 }
-function addCommonItems(){
- const samples=['Delivery / procedure package','OT consumables actually used','Ultrasound / diagnostic service','Medicines dispensed','Room / nursing charges'];
- samples.forEach((s,i)=>items.push({category:['Maternity / Delivery','OT / Procedure consumables','Ultrasound / Diagnostics','Medicines / Pharmacy','Room / Nursing'][i],description:s,qty:1,rate:0}));
- saveItems();renderItems();
-}
-function removeItem(i){items.splice(i,1);saveItems();renderItems();}
-function clearItems(){if(!confirm('Remove all bill items?'))return;items=[];saveItems();renderItems();}
-function saveItems(){try{localStorage.setItem('sujataItems',JSON.stringify(items))}catch(e){}}
-function renderItems(){
- $('itemsBody').innerHTML=items.length?items.map((it,i)=>`<tr><td>${esc(it.category)}</td><td>${esc(it.description)}</td><td>${it.qty}</td><td>${money(it.rate)}</td><td>${money(it.qty*it.rate)}</td><td class="no-print"><button class="btn danger" style="padding:6px 9px" onclick="removeItem(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="muted">No charges added yet.</td></tr>';
- renderTotals();updateDashboard();
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderInvoice(){
- $('invoiceItems').innerHTML=items.length?items.map(it=>`<tr><td>${esc(it.category)}</td><td>${esc(it.description)}</td><td>${it.qty}</td><td>${money(it.rate)}</td><td class="right">${money(it.qty*it.rate)}</td></tr>`).join(''):'<tr><td colspan="5">No items</td></tr>';
- const p=patientData;
- $('invoicePatient').innerHTML=`<div><b>Patient:</b> ${esc(p.patient||'—')}</div><div><b>UHID:</b> ${esc(p.uhid||'—')}</div><div><b>Admission:</b> ${esc(p.admitDate||'—')}</div><div><b>Discharge:</b> ${esc(p.dischargeDate||'—')}</div><div><b>Doctor:</b> ${esc(p.doctor||'—')}</div><div><b>Procedure:</b> ${esc(p.delivery||'—')}</div><div><b>Mobile:</b> ${esc(p.mobile||'—')}</div><div><b>Ward:</b> ${esc(p.ward||'—')}</div>`;
- renderTotals();
-}
-function renderTotals(){
- const sub=items.reduce((s,x)=>s+x.qty*x.rate,0),disc=Math.max(0,Number($('discount')?.value)||0),other=Math.max(0,Number($('other')?.value)||0),paid=Math.max(0,Number($('paid')?.value)||0),grand=Math.max(0,sub-disc+other),balance=Math.max(0,grand-paid);
- $('subtotal').textContent=money(sub);$('discountView').textContent=money(disc);$('otherView').textContent=money(other);$('grand').textContent=money(grand);$('paidView').textContent=money(paid);$('balance').textContent=money(balance);
- $('dashTotal').textContent=money(grand);$('dashItems').textContent=items.length;
-}
-function updateDashboard(){$('dashPatient').textContent=patientData.patient||'Not entered';}
-function printBill(){renderInvoice();window.print();}
-try{const p=JSON.parse(localStorage.getItem('sujataPatient')||'{}');patientData=p;Object.keys(p).forEach(id=>{if($(id))$(id).value=p[id]||''});items=JSON.parse(localStorage.getItem('sujataItems')||'[]');}catch(e){patientData={};items=[];}
-renderItems();updateDashboard();renderInvoice();
-</script>
-</body>
-</html>
+
+/* ---------- Rate Master (Manager) ---------- */
+const DEFAULT_RATES = [
+  // Maternity / Delivery
+  {category:'Maternity / Delivery', description:'Normal Vaginal Delivery (NVD) package', rate:0, unit:'package'},
+  {category:'Maternity / Delivery', description:'Caesarean Section (LSCS) package', rate:0, unit:'package'},
+  {category:'Maternity / Delivery', description:'Labour room charges', rate:0, unit:'per case'},
+  {category:'Maternity / Delivery', description:'Epidural analgesia', rate:0, unit:'per case'},
+  {category:'Maternity / Delivery', description:'Delivery kit / consumables', rate:0, unit:'kit'},
+  // OT / Procedure
+  {category:'OT / Procedure consumables', description:'Major OT charges (up to 1 hr)', rate:0, unit:'per case'},
+  {category:'OT / Procedure consumables', description:'OT charges – additional hour', rate:0, unit:'per hour'},
+  {category:'OT / Procedure consumables', description:'OT consumables kit (LSCS)', rate:0, unit:'kit'},
+  {category:'OT / Procedure consumables', description:'Anaesthesia consumables', rate:0, unit:'per case'},
+  {category:'OT / Procedure consumables', description:'Surgical gloves / gown pack', rate:0, unit:'pack'},
+  {category:'OT / Procedure consumables', description:'Suture material', rate:0, unit:'as used'},
+  // Ultrasound / Diagnostics
+  {category:'Ultrasound / Diagnostics', description:'Obstetric Ultrasound – 1st trimester', rate:0, unit:'per scan'},
+  {category:'Ultrasound / Diagnostics', description:'Obstetric Ultrasound – 2nd / 3rd trimester', rate:0, unit:'per scan'},
+  {category:'Ultrasound / Diagnostics', description:'Anomaly scan / Level-II', rate:0, unit:'per scan'},
+  {category:'Ultrasound / Diagnostics', description:'Growth scan / Doppler', rate:0, unit:'per scan'},
+  {category:'Ultrasound / Diagnostics', description:'Pelvic / Gynaec Ultrasound', rate:0, unit:'per scan'},
+  {category:'Ultrasound / Diagnostics', description:'NST / CTG monitoring', rate:0, unit:'per session'},
+  {category:'Ultrasound / Diagnostics', description:'Blood investigations package', rate:0, unit:'package'},
+  // Pharmacy
+  {category:'Medicines / Pharmacy', description:'IV fluids / RL / NS', rate:0, unit:'per unit'},
+  {category:'Medicines / Pharmacy', description:'Antibiotics (as prescribed)', rate:0, unit:'as used'},
+  {category:'Medicines / Pharmacy', description:'Analgesics / pain relief', rate:0, unit:'as used'},
+  {category:'Medicines / Pharmacy', description:'Oxytocin / uterotonics', rate:0, unit:'as used'},
+  {category:'Medicines / Pharmacy', description:'Miscellaneous medicines', rate:0, unit:'as used'},
+  // Room / Nursing
+  {category:'Room / Nursing', description:'General ward bed (per day)', rate:0, unit:'per day'},
+  {category:'Room / Nursing', description:'Semi-private / Sharing (per day)', rate:0, unit:'per day'},
+  {category:'Room / Nursing', description:'Private / AC room (per day)', rate:0, unit:'per day'},
+  {category:'Room / Nursing', description:'Nursing charges (per day)', rate:0, unit:'per day'},
+  {category:'Room / Nursing', description:'Diet / food charges (per day)', rate:0, unit:'per day'}
